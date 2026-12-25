@@ -2,28 +2,26 @@
 
 ## Staging-Regel (gilt für JEDE Session, ohne Ausnahme)
 
-Jo prüft keine Pull Requests und will **keine Kosten**: keine GitHub Actions benutzen oder anlegen (Minuten kosten Geld). Geprüft wird lokal, ausgeliefert wird über 1blu bzw. die kostenlosen Hoster (z. B. Vercel), die direkt vom Branch bauen.
+Jo prüft keine Pull Requests und will **keine Kosten**: keine GitHub Actions nutzen, anstoßen oder anlegen. Geprüft wird lokal, ausgeliefert über 1blu oder kostenlose Hoster (z. B. Vercel) direkt vom Branch.
 
-1. Auf einem eigenen Branch arbeiten. Prüfen: `bash scripts/staging-pruefen.sh` (baut, testet, lädt alle Seiten). Bei Rot selbst reparieren.
-2. Grün: in `staging` mergen und `staging` pushen. Ist main/master weiter als staging, erst `git merge origin/<main>` in staging.
-3. Auf `staging` erneut: `bash scripts/staging-pruefen.sh --uebernehmen`. Nur bei Grün schiebt das Skript `staging` nach main/master (nur vorwärts, nie Force-Push).
-4. Nie direkt auf main/master pushen, keine PRs zur Prüfung an Jo, keine Workflows unter `.github/workflows/` anstoßen oder neu anlegen.
-5. Repo-eigene Zusatzprüfungen gehören in `scripts/staging-check.sh` (das Prüfskript führt sie mit aus).
-6. An Jo nur melden, was live ist (mit Adresse), nicht was zu prüfen wäre.
+1. Eigener Branch, dann `bash scripts/staging-pruefen.sh`. Rot: selbst reparieren. Repo-eigene Zusatzprüfungen: `scripts/staging-check.sh`.
+2. Grün: in `staging` mergen und pushen. Ist main/master weiter, erst `git merge origin/<main>` in staging.
+3. Auf `staging`: `bash scripts/staging-pruefen.sh --uebernehmen` schiebt nur bei Grün nach main/master.
+4. Nie direkt auf main/master pushen, nie Force-Push, keine PRs an Jo.
+5. An Jo nur melden, was live ist (mit Adresse).
 
 <!-- icm:start -->
 ## Ordnerstruktur (ICM, feste Regel für jede Session)
 
-Methode: [ICM Architect](https://github.com/RinDig/icm-architect) (Jake Van Clief). Zum Umbauen den Skill `folder-structure@alohaworld-plugins` nutzen.
+Umbauen: Skill `folder-structure@alohaworld-plugins` ([ICM Architect](https://github.com/RinDig/icm-architect)).
 
-1. **Ein Ordner, ein Job.** Neue Datei kommt in den passenden Ordner der Karte unten. Nichts lose in die Wurzel legen.
-2. **Kein neuer Hauptordner ohne Zeile in der Karte.** Ordner umbenannt, neu oder weg: Karte im selben Commit anpassen.
-3. **Code bleibt, wie das Framework ihn erwartet** (`src/`, `app/`, `api/`, `tests/` usw.). Keine Nummern auf Quellcode.
-4. **Wiederholbarer Ablauf mit mehreren Schritten** (Recherche, Text, Produktion usw.) kommt nach `ICM/<ablauf>/`:
-   `CONTEXT.md` (Ablauf auf einen Blick), `stages/01_name/` mit `CONTEXT.md`, `references/`, `output/`, dazu `_shared/` (feste Regeln), `_templates/`, `_tools/`. Nur Schritte anlegen, die es wirklich gibt.
-5. **Jede Stage-`CONTEXT.md` hat vier Teile:** Inputs (genaue Pfade), Process, Outputs, Check. Weiter geht es erst, wenn der Check bestanden ist. Nur laden, was unter Inputs steht.
-6. **Eine Info, ein Ort.** Verlinken statt kopieren. Langes gehört nach `docs/`, nicht in diese Datei.
-7. **Verschieben:** erst alle Verweise suchen (Code, Skripte, Configs, andere Repos), kopieren, prüfen, dann das Original entfernen. Veraltetes nach `_archive/`, nie löschen.
+1. Ein Ordner, ein Job: Neues in den passenden Ordner der Karte, nichts lose in die Wurzel.
+2. Hauptordner neu, umbenannt oder weg: Karte im selben Commit anpassen.
+3. Code bleibt, wie das Framework ihn erwartet, keine Nummern auf Quellcode.
+4. Wiederholbare Abläufe mit mehreren Schritten nach `ICM/<ablauf>/`: `CONTEXT.md`, `stages/01_name/` (`CONTEXT.md`, `references/`, `output/`), `_shared/`, `_templates/`, `_tools/`. Nur echte Schritte anlegen.
+5. Stage-`CONTEXT.md`: Inputs (genaue Pfade), Process, Outputs, Check. Nur Inputs laden, weiter erst nach bestandenem Check.
+6. Eine Info, ein Ort: verlinken statt kopieren, Langes nach `docs/`.
+7. Verschieben: erst alle Verweise suchen (auch andere Repos), kopieren, prüfen, dann Original entfernen. Veraltetes nach `_archive/`, nie löschen.
 
 ### Karte
 
