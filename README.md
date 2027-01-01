@@ -102,6 +102,17 @@ Systematic codebase cleanup that asks "should this exist?" before "how can I imp
 
 Ships: skill `cleaning-up-codebases` → `/cleaning-up-codebases:cleaning-up-codebases`.
 
+## Local marketplace metadata check
+
+Before proposing a catalog change, run the read-only local check:
+
+```bash
+python3 scripts/check_marketplace.py
+python3 -m unittest discover -s scripts/tests -p 'test_check_marketplace.py'
+```
+
+This checks local relative plugin paths, manifest identities and versions, duplicate/unlisted entries and the presence of per-plugin READMEs. It does **not** import plugins, execute skills or hooks, install anything, access credentials, or validate runtime compatibility. A passing metadata check is not an installation or effectiveness test. Review each plugin's behavior and permissions for its intended task separately. Keep the marketplace manifest as the catalog's single source of truth.
+
 ## Contributing a plugin
 
 Each plugin directory should carry its own `README.md` (sibling to `.claude-plugin/` and `skills/`) explaining what it does and why. Where the skill was validated with the skill-creator eval loop (fixtures, with/without-skill subagent comparison, benchmark), include the methodology and results there instead of asserting effectiveness without evidence — see `plugins/telegramm/README.md` for the pattern.
